@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Downtown Loft - EstateHub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏠 EstateHub</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/listings">Properties</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="/login" class="btn btn-outline">Sign In</a>
+                <a href="/listings" class="btn btn-primary">List Property</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Property Header -->
+    <div class="container" style="padding: 2rem 20px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+            <div>
+                <h1 style="color: var(--primary); font-size: 2rem;">Modern Downtown Loft</h1>
+                <p style="color: var(--text-gray); display: flex; align-items: center; gap: 0.5rem;">
+                    📍 Seattle, WA 98101
+                </p>
+            </div>
+            <div style="text-align: right;">
+                <div style="font-size: 2.5rem; font-weight: bold; color: var(--primary);">$850,000</div>
+                <span class="badge" style="display: inline-block; margin-top: 0.5rem;">For Sale</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Image Gallery -->
+    <div class="container" style="padding: 0 20px 2rem;">
+        <div class="gallery-main" style="position: relative; height: 500px; border-radius: 12px; overflow: hidden; cursor: pointer;">
+            <img id="mainImage" src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=1200" 
+                 alt="Property Main" style="width: 100%; height: 100%; object-fit: cover;">
+            <div class="gallery-overlay" style="position: absolute; bottom: 20px; right: 20px; background: rgba(0,0,0,0.7); color: white; padding: 0.5rem 1rem; border-radius: 6px;">
+                📷 View All Photos
+            </div>
+        </div>
+        
+        <div class="gallery-thumbs" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-top: 1rem;">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=400" 
+                 class="thumb active" style="height: 120px; object-fit: cover; border-radius: 8px; cursor: pointer; border: 3px solid var(--primary);" 
+                 onclick="changeImage(this)">
+            <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=400" 
+                 class="thumb" style="height: 120px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.7;" 
+                 onclick="changeImage(this)">
+            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=400" 
+                 class="thumb" style="height: 120px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.7;" 
+                 onclick="changeImage(this)">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=400" 
+                 class="thumb" style="height: 120px; object-fit: cover; border-radius: 8px; cursor: pointer; opacity: 0.7;" 
+                 onclick="changeImage(this)">
+        </div>
+    </div>
+
+    <!-- Property Details Grid -->
+    <div class="container" style="padding: 2rem 20px;">
+        <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 3rem;">
+            
+            <!-- Left Column -->
+            <div>
+                <!-- Overview -->
+                <section class="card" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Overview</h2>
+                    <p style="color: var(--text-gray); line-height: 1.8;">
+                        Stunning modern loft in the heart of downtown Seattle. This beautifully designed 3-bedroom, 
+                        2-bathroom home features an open floor plan, floor-to-ceiling windows with breathtaking city views, 
+                        gourmet kitchen with stainless steel appliances, hardwood floors throughout, and a private balcony. 
+                        Building amenities include 24-hour concierge, fitness center, rooftop terrace, and secure parking.
+                    </p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e2e8f0;">
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">3</div>
+                            <div style="color: var(--text-gray);">Bedrooms</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">2</div>
+                            <div style="color: var(--text-gray);">Bathrooms</div>
+                        </div>
+                        <div style="text-align: center;">
+                            <div style="font-size: 2rem; font-weight: bold; color: var(--primary);">1,850</div>
+                            <div style="color: var(--text-gray);">Sq Ft</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Amenities -->
+                <section class="card" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h2 style="color: var(--primary); margin-bottom: 1.5rem;">Amenities</h2>
+                    <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> Central Air Conditioning
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> Hardwood Floors
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> Stainless Steel Appliances
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> In-Unit Laundry
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> Private Balcony
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> Secure Parking (2 spaces)
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> 24-Hour Concierge
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> Fitness Center
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> Rooftop Terrace
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span style="color: var(--accent);">✓</span> Pet Friendly
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Map -->
+                <section class="card" style="padding: 2rem; margin-bottom: 2rem;">
+                    <h2 style="color: var(--primary); margin-bottom: 1rem;">Location</h2>
+                    <div id="map" style="height: 300px; border-radius: 8px;"></div>
+                    <div style="margin-top: 1rem; padding: 1rem; background: var(--bg-light); border-radius: 8px;">
+                        <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Nearby Places</h3>
+                        <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; font-size: 0.9rem;">
+                            <div>🏫 Schools: 0.3 mi</div>
+                            <div>🛒 Grocery: 0.2 mi</div>
+                            <div>🚇 Transit: 0.1 mi</div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Column - Agent Contact -->
+            <div>
+                <div class="card" style="padding: 2rem; position: sticky; top: 100px;">
+                    <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem;">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=200" 
+                             alt="Agent" style="width: 80px; height: 80px; border-radius: 50%; object-fit: cover;">
+                        <div>
+                            <h3 style="color: var(--primary);">Sarah Chen</h3>
+                            <p style="color: var(--text-gray); font-size: 0.9rem;">Senior Real Estate Advisor</p>
+                            <div style="color: var(--accent); margin-top: 0.25rem;">★★★★★ 4.9 (127 reviews)</div>
+                        </div>
+                    </div>
+
+                    <form id="agentContactForm" style="display: flex; flex-direction: column; gap: 1rem;">
+                        <input type="text" placeholder="Your Name" class="input-field" required>
+                        <input type="email" placeholder="Your Email" class="input-field" required>
+                        <input type="tel" placeholder="Your Phone" class="input-field">
+                        <textarea placeholder="I'm interested in this property..." rows="4" class="input-field" required></textarea>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Contact Agent</button>
+                    </form>
+
+                    <div style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid #e2e8f0;">
+                        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; color: var(--text-dark);">
+                            <span>📞</span> (206) 555-0123
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 0.75rem; color: var(--text-dark);">
+                            <span>✉️</span> sarah.chen@estatehub.com
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Similar Properties -->
+    <section class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Similar Properties</h2>
+            <div class="property-grid">
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800" alt="Similar 1">
+                        <span class="badge">For Sale</span>
+                    </div>
+                    <div class="property-info">
+                        <div class="property-price">$920,000</div>
+                        <h3 class="property-title">Urban Penthouse</h3>
+                        <div class="property-location">📍 Seattle, WA</div>
+                        <div class="property-features">
+                            <span class="feature">🛏️ 3 Beds</span>
+                            <span class="feature">🛁 2 Baths</span>
+                            <span class="feature">📐 2,100 sqft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800" alt="Similar 2">
+                        <span class="badge" style="background: var(--secondary);">For Rent</span>
+                    </div>
+                    <div class="property-info">
+                        <div class="property-price">$3,200/mo</div>
+                        <h3 class="property-title">Waterfront Condo</h3>
+                        <div class="property-location">📍 Seattle, WA</div>
+                        <div class="property-features">
+                            <span class="feature">🛏️ 2 Beds</span>
+                            <span class="feature">🛁 2 Baths</span>
+                            <span class="feature">📐 1,500 sqft</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="property-card">
+                    <div class="property-image">
+                        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800" alt="Similar 3">
+                        <span class="badge">For Sale</span>
+                    </div>
+                    <div class="property-info">
+                        <div class="property-price">$795,000</div>
+                        <h3 class="property-title">Modern Townhouse</h3>
+                        <div class="property-location">📍 Seattle, WA</div>
+                        <div class="property-features">
+                            <span class="feature">🛏️ 3 Beds</span>
+                            <span class="feature">🛁 2 Baths</span>
+                            <span class="feature">📐 1,750 sqft</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-bottom">© 2026 EstateHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../js/main.js"></script>
+    <script>
+        // Initialize Map
+        const map = L.map('map').setView([47.6062, -122.3321], 15);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+        L.marker([47.6062, -122.3321]).addTo(map)
+            .bindPopup('Modern Downtown Loft<br>Seattle, WA')
+            .openPopup();
+
+        // Image Gallery
+        function changeImage(thumb) {
+            const mainImg = document.getElementById('mainImage');
+            const allThumbs = document.querySelectorAll('.thumb');
+            
+            mainImg.src = thumb.src.replace('w=400', 'w=1200');
+            
+            allThumbs.forEach(t => {
+                t.style.opacity = '0.7';
+                t.style.border = 'none';
+            });
+            thumb.style.opacity = '1';
+            thumb.style.border = '3px solid var(--primary)';
+        }
+
+        // Agent Contact Form
+        document.getElementById('agentContactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you! Your inquiry has been sent to Sarah Chen. She will contact you soon.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

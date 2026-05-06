@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - EstateHub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .about-hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .about-section {
+            padding: 4rem 0;
+        }
+        .about-section h2 {
+            text-align: center;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+        }
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            line-height: 1.8;
+            color: var(--text-gray);
+        }
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .team-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: transform 0.3s;
+        }
+        .team-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg);
+        }
+        .team-photo {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1.5rem;
+            border: 4px solid var(--primary);
+        }
+        .team-name {
+            color: var(--primary);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .team-role {
+            color: var(--secondary);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        .team-bio {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+        .team-contact {
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #e2e8f0;
+            font-size: 0.9rem;
+        }
+        .team-contact div {
+            margin: 0.3rem 0;
+            color: var(--text-gray);
+        }
+        .team-contact strong {
+            color: var(--primary);
+        }
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .value-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏠 EstateHub</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/listings">Properties</a></li>
+                <li><a href="/about" class="active">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="/login" class="btn btn-outline">Sign In</a>
+                <a href="/dashboard" class="btn btn-primary">Agent Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="about-hero">
+        <div class="container">
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">About EstateHub</h1>
+            <p style="font-size: 1.25rem; opacity: 0.9;">Building trust, one home at a time</p>
+        </div>
+    </div>
+
+    <section class="about-section">
+        <div class="container">
+            <h2>Our Mission</h2>
+            <div class="about-content" style="text-align: center;">
+                <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
+                    To provide a modern, user-friendly platform for property listings and inquiries, 
+                    ensuring trust and efficiency in every transaction.
+                </p>
+                <p style="font-size: 1.1rem;">
+                    We connect buyers, renters, and agents through innovative technology and 
+                    personalized service, making your property journey seamless and successful.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2>Our Core Values</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Trust</h3>
+                    <p style="color: var(--text-gray);">Transparency and honesty in every interaction</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Excellence</h3>
+                    <p style="color: var(--text-gray);">Delivering the highest quality service</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">💡</div>
+                    <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Innovation</h3>
+                    <p style="color: var(--text-gray);">Embracing technology for better solutions</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3 style="color: var(--primary); margin-bottom: 0.5rem;">Customer First</h3>
+                    <p style="color: var(--text-gray);">Your success is our priority</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section">
+        <div class="container">
+            <h2>Our Team</h2>
+            <p style="text-align: center; color: var(--text-gray); max-width: 700px; margin: 0 auto;">
+                Meet the dedicated professionals behind EstateHub who work tirelessly to make your property dreams a reality.
+            </p>
+            
+            <div class="team-grid">
+                <!-- Joseph Nyeplu -->
+                <div class="team-card">
+                    <img src="/images/team/joseph.jpg" alt="Joseph Nyeplu" class="team-photo">
+                    <h3 class="team-name">Joseph Nyeplu</h3>
+                    <div class="team-role">Founder & CEO</div>
+                    <p class="team-bio">
+                        Visionary leader with over 15 years of experience in real estate and technology. 
+                        Passionate about transforming the property market through innovation.
+                    </p>
+                    <div class="team-contact">
+                        <div><strong>📞 Phone:</strong> 0555931255</div>
+                        <div><strong>📍 Location:</strong> Harper</div>
+                        <div><strong>✉️ Email:</strong> joseph@estatehub.com</div>
+                    </div>
+                </div>
+
+                <!-- Emmanuel Allison -->
+                <div class="team-card">
+                    <img src="/images/team/emmanuel.jpg" alt="Emmanuel Allison" class="team-photo">
+                    <h3 class="team-name">Emmanuel Allison</h3>
+                    <div class="team-role">Lead Developer</div>
+                    <p class="team-bio">
+                        Tech innovator specializing in building robust, scalable platforms. 
+                        Committed to creating intuitive user experiences.
+                    </p>
+                    <div class="team-contact">
+                        <div><strong>📞 Phone:</strong> 0880192545</div>
+                        <div><strong>📍 Location:</strong> Harper</div>
+                        <div><strong>✉️ Email:</strong> emmanuel@estatehub.com</div>
+                    </div>
+                </div>
+
+                <!-- Comfort B Dalieh -->
+                <div class="team-card">
+                    <img src="/images/team/comfort.jpg" alt="Comfort B Dalieh" class="team-photo">
+                    <h3 class="team-name">Comfort B Dalieh</h3>
+                    <div class="team-role">Operations Manager</div>
+                    <p class="team-bio">
+                        Expert in streamlining operations and ensuring seamless service delivery. 
+                        Dedicated to maintaining the highest standards of excellence.
+                    </p>
+                    <div class="team-contact">
+                        <div><strong>📞 Phone:</strong> 0555353090</div>
+                        <div><strong>📍 Location:</strong> Harper</div>
+                        <div><strong>✉️ Email:</strong> comfort@estatehub.com</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" style="background: var(--primary); color: var(--white);">
+        <div class="container" style="text-align: center;">
+            <h2 style="color: var(--white); margin-bottom: 1.5rem;">Ready to Find Your Dream Home?</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">
+                Join thousands of satisfied customers who found their perfect property with EstateHub.
+            </p>
+            <a href="/listings" class="btn btn-accent" style="font-size: 1.1rem; padding: 1rem 2rem;">Browse Properties</a>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <h3>EstateHub</h3>
+                    <p style="color: #cbd5e1; margin-top: 0.5rem;">Your trusted partner in finding the perfect home.</p>
+                </div>
+                <div>
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="/listings">Properties</a></li>
+                        <li><a href="/about">About Us</a></li>
+                        <li><a href="/contact">Contact</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3>Contact</h3>
+                    <ul>
+                        <li>📞 (123) 456-7890</li>
+                        <li>✉️ support@estatehub.com</li>
+                    </ul>
+                </div>
+            </div>
+            <p class="footer-bottom">© 2026 EstateHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        async function loadNav() {
+            const btns = document.querySelector('.nav-buttons');
+            if (!btns) return;
+            try {
+                const res = await fetch('/api/auth/status');
+                const { role } = await res.json();
+                if (role === 'admin') {
+                    btns.innerHTML = `<a href="/dashboard" class="btn btn-primary">Agent Dashboard</a><button onclick="doLogout()" class="btn btn-outline" style="margin-left: 0.5rem;">Logout</button>`;
+                } else if (role === 'user') {
+                    btns.innerHTML = `<a href="/listings" class="btn btn-primary">Browse Properties</a><button onclick="doLogout()" class="btn btn-outline" style="margin-left: 0.5rem;">Logout</button>`;
+                } else {
+                    btns.innerHTML = `<a href="/login" class="btn btn-outline">Sign In</a><a href="/login" class="btn btn-primary" style="margin-left: 0.5rem;">Register</a>`;
+                }
+            } catch (err) {
+                btns.innerHTML = `<a href="/login" class="btn btn-outline">Sign In</a>`;
+            }
+        }
+        async function doLogout() {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/';
+        }
+        document.addEventListener('DOMContentLoaded', loadNav);
+    </script>
+</body>
+</html>

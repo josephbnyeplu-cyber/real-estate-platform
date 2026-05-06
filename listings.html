@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties - EstateHub</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏠 EstateHub</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/listings" class="active">Properties</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <div class="nav-buttons">
+                <a href="/login" class="btn btn-outline">Sign In</a>
+                <a href="/dashboard" class="btn btn-primary">Agent Portal</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 2rem 20px;">
+        <h1 class="section-title" style="margin-bottom: 1.5rem; text-align: left;">Available Properties</h1>
+        
+        <div class="card" style="padding: 1.5rem; margin-bottom: 2rem; background: var(--white); border-radius: 12px; box-shadow: var(--shadow);">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem;">
+                <input type="text" id="searchInput" placeholder=" Search city or name..." class="input-field" style="padding: 0.7rem;">
+                <select id="typeFilter" class="input-field" style="padding: 0.7rem;">
+                    <option value="">All Types</option>
+                    <option value="house">House</option>
+                    <option value="apartment">Apartment</option>
+                    <option value="land">Land</option>
+                    <option value="commercial">Commercial</option>
+                </select>
+                <select id="statusFilter" class="input-field" style="padding: 0.7rem;">
+                    <option value="">All Status</option>
+                    <option value="for_sale">For Sale</option>
+                    <option value="for_rent">For Rent</option>
+                </select>
+                <select id="priceFilter" class="input-field" style="padding: 0.7rem;">
+                    <option value="">Any Price</option>
+                    <option value="0-100000">Under $100K</option>
+                    <option value="100000-250000">$100K - $250K</option>
+                    <option value="250000-500000">$250K - $500K</option>
+                    <option value="500000-999999">$500K+</option>
+                </select>
+                <select id="bedsFilter" class="input-field" style="padding: 0.7rem;">
+                    <option value="">Any Beds</option>
+                    <option value="1">1+ Bed</option>
+                    <option value="2">2+ Beds</option>
+                    <option value="3">3+ Beds</option>
+                    <option value="4">4+ Beds</option>
+                </select>
+                <button id="clearFilters" class="btn btn-outline" style="width: 100%;">Reset Filters</button>
+            </div>
+            <div id="activeFilters" style="margin-top: 1rem; display: flex; gap: 0.5rem; flex-wrap: wrap;"></div>
+            <div id="resultsCount" style="margin-top: 1rem; color: var(--text-gray); font-weight: 500; font-size: 0.9rem;"></div>
+        </div>
+
+        <div id="propertyGrid" class="property-grid"></div>
+        <div id="paginationControls" style="display: flex; justify-content: center; align-items: center; gap: 0.5rem; margin-top: 3rem; padding-bottom: 2rem; flex-wrap: wrap;"></div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><h3>EstateHub</h3><p style="color: #cbd5e1; margin-top: 0.5rem;">Your trusted platform for finding your dream home.</p></div>
+                <div><h3>Quick Links</h3><ul><li><a href="/listings">Properties</a></li><li><a href="/about">About Us</a></li><li><a href="/contact">Contact</a></li></ul></div>
+                <div><h3>Contact</h3><ul><li>📞 (123) 456-7890</li><li>✉️ support@estatehub.com</li></ul></div>
+            </div>
+            <p class="footer-bottom">© 2026 EstateHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

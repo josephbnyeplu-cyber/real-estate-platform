@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - EstateHub</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏠 EstateHub</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="/listings">Properties</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container" style="padding: 4rem 20px; max-width: 800px;">
+        <h1 style="text-align: center; color: var(--primary); margin-bottom: 1rem;">Get in Touch</h1>
+        <p style="text-align: center; color: var(--text-gray); margin-bottom: 3rem;">
+            Have questions? Fill out the form below.
+        </p>
+
+        <div class="card" style="padding: 2rem; box-shadow: var(--shadow);">
+            <form id="contactForm">
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-dark);">Full Name</label>
+                    <input type="text" name="name" class="input-field" placeholder="John Doe" required>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-dark);">Email Address</label>
+                    <input type="email" name="email" class="input-field" placeholder="john@example.com" required>
+                </div>
+                <div style="margin-bottom: 1.5rem;">
+                    <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--text-dark);">Message</label>
+                    <textarea name="message" class="input-field" rows="5" placeholder="I am interested in..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Send Inquiry</button>
+            </form>
+            <div id="formMessage" style="margin-top: 1rem; text-align: center; font-weight: bold;"></div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-bottom">© 2026 EstateHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="../js/main.js"></script>
+</body>
+</html>

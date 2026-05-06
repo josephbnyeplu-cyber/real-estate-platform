@@ -1,0 +1,154 @@
+{
+  "properties": [
+    {
+      "id": "1",
+      "title": "Modern Downtown Loft",
+      "description": "Stunning modern loft with floor-to-ceiling windows and city views.",
+      "price": 850000,
+      "priceDisplay": "$850,000",
+      "type": "apartment",
+      "status": "for_sale",
+      "location": "Seattle, WA",
+      "beds": 3,
+      "baths": 2,
+      "sqft": 1850,
+      "image": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800",
+      "badge": "Featured",
+      "amenities": [
+        "Central AC",
+        "Hardwood Floors",
+        "Parking"
+      ]
+    },
+    {
+      "id": "2",
+      "title": "Spacious Family Home",
+      "description": "Beautiful 4-bedroom family home with large backyard.",
+      "price": 2500,
+      "priceDisplay": "$2,500/mo",
+      "type": "house",
+      "status": "for_rent",
+      "location": "Portland, OR",
+      "beds": 4,
+      "baths": 3,
+      "sqft": 2400,
+      "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800",
+      "badge": "For Rent",
+      "amenities": [
+        "Backyard",
+        "Garage",
+        "Pet Friendly"
+      ]
+    },
+    {
+      "id": "3",
+      "title": "Luxury Waterfront Villa",
+      "description": "Exclusive waterfront property with private dock.",
+      "price": 1250000,
+      "priceDisplay": "$1,250,000",
+      "type": "house",
+      "status": "for_sale",
+      "location": "San Francisco, CA",
+      "beds": 5,
+      "baths": 4,
+      "sqft": 3500,
+      "image": "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=800",
+      "badge": "New",
+      "amenities": [
+        "Waterfront",
+        "Private Dock",
+        "Wine Cellar"
+      ]
+    },
+    {
+      "id": "4",
+      "title": "Cozy Downtown Apartment",
+      "description": "Charming 2-bedroom apartment in vibrant downtown.",
+      "price": 1800,
+      "priceDisplay": "$1,800/mo",
+      "type": "apartment",
+      "status": "for_rent",
+      "location": "Seattle, WA",
+      "beds": 2,
+      "baths": 1,
+      "sqft": 950,
+      "image": "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800",
+      "badge": "For Rent",
+      "amenities": [
+        "Dishwasher",
+        "Balcony"
+      ]
+    },
+    {
+      "id": "5",
+      "title": "Commercial Office Space",
+      "description": "Prime commercial space in business district.",
+      "price": 450000,
+      "priceDisplay": "$450,000",
+      "type": "commercial",
+      "status": "for_sale",
+      "location": "Tacoma, WA",
+      "beds": 0,
+      "baths": 2,
+      "sqft": 3200,
+      "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800",
+      "badge": "For Sale",
+      "amenities": [
+        "Parking",
+        "Conference Room"
+      ]
+    },
+    {
+      "id": "6",
+      "title": "Vacant Land Plot",
+      "description": "Build your dream home on this 10,000 sqft lot.",
+      "price": 75000,
+      "priceDisplay": "$75,000",
+      "type": "land",
+      "status": "for_sale",
+      "location": "Olympia, WA",
+      "beds": 0,
+      "baths": 0,
+      "sqft": 10000,
+      "image": "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800",
+      "badge": "Land",
+      "amenities": [
+        "Utilities Available",
+        "Paved Road"
+      ]
+    },
+    {
+      "id": "7",
+      "title": "JOSEPH HOUSE",
+      "price": 5900000,
+      "priceDisplay": "5900000",
+      "type": "apartment",
+      "status": "for_sale",
+      "location": "HENCE",
+      "beds": 5,
+      "baths": 4,
+      "sqft": 6,
+      "description": "HARPER CITY",
+      "badge": "For Sale",
+      "image": "/uploads/property-1777826952975.jpg",
+      "createdAt": "2026-05-03T16:49:12.993Z"
+    },
+    {
+      "id": "8",
+      "title": "JOSEPH HOUSE2",
+      "price": 34500,
+      "priceDisplay": "34500",
+      "type": "house",
+      "status": "for_sale",
+      "location": "HARPER",
+      "beds": 6,
+      "baths": 6,
+      "sqft": 16,
+      "description": "BEAUTIFUL",
+      "badge": "For Sale",
+      "image": "/uploads/prop-1777902741551.jpg",
+      "createdAt": "2026-05-04T13:52:21.574Z"
+    }
+  ],
+  "nextId": 9
+}

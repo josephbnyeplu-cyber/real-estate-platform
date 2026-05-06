@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EstateHub - Find Your Dream Home</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <a href="/" class="logo">🏠 EstateHub</a>
+            <ul class="nav-links">
+                <li><a href="/" class="active">Home</a></li>
+                <li><a href="/listings">Properties</a></li>
+                <li><a href="/about">About</a></li>
+                <li><a href="/contact">Contact</a></li>
+            </ul>
+            <!-- ✅ Dynamic Nav Buttons -->
+            <div class="nav-buttons" id="navButtons">
+                <span style="color: var(--text-gray);">Loading...</span>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <h1>Find Your Perfect Place</h1>
+            <p>Discover verified properties for sale and rent in your area.</p>
+            <div class="search-box">
+                <input type="text" id="heroSearch" placeholder="Search by city, neighborhood, or keyword...">
+                <button class="btn btn-accent" onclick="window.location.href='/listings?search=' + document.getElementById('heroSearch').value">Search</button>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Latest Properties</h2>
+            <div id="featuredProperties" class="property-grid">
+                <p style="text-align:center; grid-column: 1/-1; color: var(--text-gray);">Loading properties...</p>
+            </div>
+            <div style="text-align: center; margin-top: 2rem;">
+                <a href="/listings" class="btn btn-outline">View All Properties →</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--bg-light);">
+        <div class="container">
+            <h2 class="section-title">Why Choose EstateHub?</h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem; text-align: center;">
+                <div style="padding: 2rem; background: var(--white); border-radius: 12px; box-shadow: var(--shadow);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">🏡</div>
+                    <h3 style="color: var(--primary);">Verified Listings</h3>
+                    <p style="color: var(--text-gray);">Every property is reviewed by our expert agents.</p>
+                </div>
+                <div style="padding: 2rem; background: var(--white); border-radius: 12px; box-shadow: var(--shadow);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;"></div>
+                    <h3 style="color: var(--primary);">Secure Transactions</h3>
+                    <p style="color: var(--text-gray);">Safe, transparent, and legally backed agreements.</p>
+                </div>
+                <div style="padding: 2rem; background: var(--white); border-radius: 12px; box-shadow: var(--shadow);">
+                    <div style="font-size: 2.5rem; margin-bottom: 1rem;">💬</div>
+                    <h3 style="color: var(--primary);">24/7 Support</h3>
+                    <p style="color: var(--text-gray);">Our team is here to help you every step of the way.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div><h3>EstateHub</h3><p style="color: #cbd5e1; margin-top: 0.5rem;">Your trusted partner in finding the perfect home.</p></div>
+                <div><h3>Quick Links</h3><ul><li><a href="/listings">Properties</a></li><li><a href="/about">About Us</a></li><li><a href="/contact">Contact</a></li></ul></div>
+                <div><h3>Contact</h3><ul><li> (123) 456-7890</li><li>✉️ support@estatehub.com</li></ul></div>
+            </div>
+            <p class="footer-bottom">© 2026 EstateHub. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // ✅ DYNAMIC NAVBAR LOGIC
+        async function loadNav() {
+            const btns = document.getElementById('navButtons');
+            try {
+                const res = await fetch('/api/auth/status');
+                const { role } = await res.json();
+                
+                if (role === 'admin') {
+                    btns.innerHTML = `
+                        <a href="/dashboard" class="btn btn-primary">Agent Dashboard</a>
+                        <button onclick="doLogout()" class="btn btn-outline" style="margin-left: 0.5rem;">Logout</button>
+                    `;
+                } else if (role === 'user') {
+                    btns.innerHTML = `
+                        <a href="/listings" class="btn btn-primary">Browse Properties</a>
+                        <button onclick="doLogout()" class="btn btn-outline" style="margin-left: 0.5rem;">Logout</button>
+                    `;
+                } else {
+                    btns.innerHTML = `
+                        <a href="/login" class="btn btn-outline">Sign In</a>
+                        <a href="/login" class="btn btn-primary" style="margin-left: 0.5rem;">Register</a>
+                    `;
+                }
+            } catch (err) {
+                btns.innerHTML = `<a href="/login" class="btn btn-outline">Sign In</a>`;
+            }
+        }
+
+        async function doLogout() {
+            await fetch('/api/auth/logout', { method: 'POST' });
+            window.location.href = '/';
+        }
+
+        // ✅ PROPERTY LOADER
+        async function loadProperties() {
+            const grid = document.getElementById('featuredProperties');
+            if (!grid) return;
+            try {
+                const res = await fetch('/api/properties');
+                if (!res.ok) throw new Error('Failed');
+                let props = await res.json();
+                props.sort((a, b) => new Date(b.createdAt || Date.now()) - new Date(a.createdAt || Date.now()));
+                const latest = props.slice(0, 6);
+                if (!latest.length) { grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-gray);">No properties listed yet.</p>'; return; }
+                grid.innerHTML = latest.map(p => `
+                    <div class="property-card">
+                        <div class="property-image">
+                            <img src="${p.image}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/400x300?text=No+Image'">
+                            <span class="badge" style="${p.badge === 'For Rent' ? 'background: var(--secondary);' : ''}">${p.badge || (p.status === 'for_sale' ? 'For Sale' : 'For Rent')}</span>
+                        </div>
+                        <div class="property-info">
+                            <div class="property-price">${p.priceDisplay}</div>
+                            <h3 class="property-title">${p.title}</h3>
+                            <div class="property-location">📍 ${p.location}</div>
+                            <div class="property-features">
+                                <span class="feature">🛏️ ${p.beds} Beds</span>
+                                <span class="feature">🛁 ${p.baths} Baths</span>
+                                <span class="feature">${Number(p.sqft||0).toLocaleString()} sqft</span>
+                            </div>
+                            <a href="/details?id=${p.id}" class="btn btn-primary" style="margin-top:1rem;width:100%;text-align:center;">View Details</a>
+                        </div>
+                    </div>
+                `).join('');
+            } catch (err) {
+                grid.innerHTML = '<p style="text-align:center; grid-column: 1/-1; color: var(--text-gray);">Unable to load properties.</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadNav();
+            loadProperties();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome - EstateHub</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <style>
+        .auth-wrapper { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%); }
+        .auth-card { background: var(--white); padding: 2.5rem; border-radius: 12px; box-shadow: var(--shadow-lg); width: 100%; max-width: 420px; }
+        .auth-card h2 { text-align: center; color: var(--primary); margin-bottom: 1.5rem; }
+        .toggle-btns { display: flex; gap: 1rem; margin-bottom: 1.5rem; border-bottom: 2px solid #e2e8f0; }
+        .toggle-btns button { flex: 1; padding: 0.8rem; background: none; border: none; font-weight: 600; color: var(--text-gray); cursor: pointer; }
+        .toggle-btns button.active { color: var(--primary); border-bottom: 3px solid var(--primary); margin-bottom: -2px; }
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; font-size: 0.9rem; }
+        .form-group input { width: 100%; padding: 0.8rem; border: 2px solid #e2e8f0; border-radius: 8px; font-size: 1rem; }
+        .form-group input:focus { border-color: var(--primary); outline: none; }
+        .error-msg { color: #EF4444; text-align: center; margin-top: 0.5rem; font-size: 0.9rem; display: none; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="auth-wrapper">
+        <div class="auth-card">
+            <div class="toggle-btns">
+                <button id="tabLogin" class="active" onclick="switchTab('login')">Login</button>
+                <button id="tabRegister" onclick="switchTab('register')">Register</button>
+            </div>
+            
+            <h2 id="formTitle">Welcome Back</h2>
+            
+            <form id="authForm">
+                <div class="form-group hidden" id="nameGroup">
+                    <label>Full Name</label>
+                    <input type="text" id="name" placeholder="John Doe">
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="email" required placeholder="you@example.com">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" required placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 0.5rem;" id="submitBtn">Sign In</button>
+                <div class="error-msg" id="errorMsg"></div>
+            </form>
+            
+            <p style="text-align: center; margin-top: 1.5rem; font-size: 0.85rem; color: var(--text-gray);">
+                <a href="/admin-login" style="color: var(--secondary);">Agent Portal →</a>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        let isRegister = false;
+        function switchTab(tab) {
+            isRegister = tab === 'register';
+            document.getElementById('tabLogin').classList.toggle('active', !isRegister);
+            document.getElementById('tabRegister').classList.toggle('active', isRegister);
+            document.getElementById('formTitle').textContent = isRegister ? 'Create Account' : 'Welcome Back';
+            document.getElementById('submitBtn').textContent = isRegister ? 'Register' : 'Sign In';
+            document.getElementById('nameGroup').classList.toggle('hidden', !isRegister);
+            document.getElementById('errorMsg').style.display = 'none';
+        }
+
+        document.getElementById('authForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const err = document.getElementById('errorMsg');
+            btn.disabled = true; btn.textContent = 'Processing...'; err.style.display = 'none';
+
+            const data = { email: document.getElementById('email').value, password: document.getElementById('password').value };
+            if (isRegister) data.name = document.getElementById('name').value;
+
+            try {
+                const url = isRegister ? '/api/auth/register' : '/api/auth/login';
+                const res = await fetch(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(data) });
+                const json = await res.json();
+                if (json.success) window.location.href = '/';
+                else { err.textContent = json.error || 'Failed'; err.style.display = 'block'; }
+            } catch { err.textContent = 'Network error'; err.style.display = 'block'; }
+            btn.disabled = false; btn.textContent = isRegister ? 'Register' : 'Sign In';
+        });
+    </script>
+</body>
+</html>
